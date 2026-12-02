@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-espresso: #321c16;
+  --color-coffee: #513025;
+  --color-caramel: #b87945;
+  --color-gold: #d6a64f;
+  --color-cream: #f8f1e7;
+  --color-beige: #e8d8c5;
+  --color-ink: #2b211d;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-coffee;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-caramel ring-offset-2 ring-offset-cream;
+  }
+}
+
+@layer utilities {
+  .surface {
+    @apply rounded-2xl border border-beige bg-white shadow-sm;
+  }
+}
