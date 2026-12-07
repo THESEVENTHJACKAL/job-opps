@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { getSession } from "@/lib/auth/session";
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { getSession, type Session } from "@/lib/auth/session";
 import { DEMO_CV_ID, DEMO_ORG_ID, DEMO_SEEKER_ID } from "@/lib/demo/constants";
 import {
   applicationService,
@@ -9,8 +9,13 @@ import { jobService } from "@/lib/domains/jobs/service";
 import type { CreateJobInput } from "@/lib/domains/jobs/types";
 import { resetMemoryStoreForTests, seedCvForTests } from "@/lib/repositories/memory";
 
-const employer = getSession("employer");
-const seeker = getSession("seeker");
+let employer: Session;
+let seeker: Session;
+
+beforeAll(async () => {
+  employer = await getSession("employer");
+  seeker = await getSession("seeker");
+});
 
 function draft(): CreateJobInput {
   return {

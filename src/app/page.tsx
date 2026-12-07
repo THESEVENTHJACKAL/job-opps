@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ButtonLink } from "@/components/ui/button";
 import { JobCard } from "@/components/domain/job-card";
+import { getOptionalSession } from "@/lib/auth/session";
 import { mockJobs } from "@/lib/mock/data";
 
 const steps = [
@@ -12,12 +13,13 @@ const steps = [
   { icon: MessageSquareText, title: "Connect", body: "Apply, track progress, and communicate securely inside the platform." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const session = await getOptionalSession();
   const featured = mockJobs.filter((job) => job.verified).slice(0, 2);
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader />
+      <SiteHeader user={session ?? undefined} />
 
       <main className="flex-1">
         <section className="bg-coffee text-cream">

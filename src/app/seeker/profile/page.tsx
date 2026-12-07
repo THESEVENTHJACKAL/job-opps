@@ -3,7 +3,9 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { AiSuggestion } from "@/components/domain/ai-suggestion";
+import { requirePageSession } from "@/lib/auth/session";
 import { seekerProfileMock } from "@/lib/mock/data";
+import { cvRepository } from "@/lib/repositories/memory";
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
@@ -20,7 +22,10 @@ function Field({ label, value }: { label: string; value: string }) {
   );
 }
 
-export default function SeekerProfilePage() {
+export default async function SeekerProfilePage() {
+  const session = await requirePageSession("seeker");
+  const cvs = await cvRepository.listForProfile(session.userId);
+
   return (
     <div className="space-y-6">
       <Card>
@@ -30,7 +35,7 @@ export default function SeekerProfilePage() {
           action={<Badge tone="neutral">Visibility: Private</Badge>}
         />
         <form className="grid gap-4 md:grid-cols-2">
-          <Field label="Name" value={seekerProfileMock.name} />
+          <Field label="Name" value={session.displayName} />
           <Field label="Headline" value={seekerProfileMock.headline} />
           <Field label="Location" value={seekerProfileMock.location} />
           <Field label="Desired roles" value={seekerProfileMock.desiredRoles.join(", ")} />
@@ -63,7 +68,18 @@ export default function SeekerProfilePage() {
           description="PDF, DOC, or DOCX up to 10 MB. Files are private and scanned before use."
           action={<Button type="button" variant="outline" disabled><UploadCloud size={16} aria-hidden="true" /> Upload (storage pending)</Button>}
         />
-        <p className="text-sm text-coffee/70">No CV uploaded in the demo. Upload wiring lands with private object storage.</p>
+        {cvs.length ? (
+          <ul className="divide-y divide-beige text-sm">
+            {cvs.map((cv) => (
+              <li key={cv.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                <span className="font-medium">{cv.fileName}</span>
+                <Badge tone={cv.scanStatus === "CLEAN" ? "success" : "neutral"}>{cv.scanStatus.toLowerCase()}</Badge>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-coffee/70">No CV uploaded. Upload wiring lands with private object storage.</p>
+        )}
       </Card>
 
       <AiSuggestion

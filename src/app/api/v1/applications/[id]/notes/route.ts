@@ -9,7 +9,7 @@ type Context = { params: Promise<{ id: string }> };
 export async function GET(_request: Request, { params }: Context) {
   try {
     const { id } = await params;
-    const data = await applicationService.listPrivateNotes(getSession("employer"), id);
+    const data = await applicationService.listPrivateNotes(await getSession("employer"), id);
     return Response.json({ data });
   } catch (error) {
     return problemResponse(error);
@@ -21,7 +21,7 @@ export async function POST(request: Request, { params }: Context) {
     const { id } = await params;
     const body = await readJsonObject(request);
     const { body: note } = privateNoteSchema.parse(body);
-    const data = await applicationService.addPrivateNote(getSession("employer"), id, note);
+    const data = await applicationService.addPrivateNote(await getSession("employer"), id, note);
     return Response.json({ data }, { status: 201 });
   } catch (error) {
     return problemResponse(error);

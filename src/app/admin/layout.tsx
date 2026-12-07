@@ -1,23 +1,15 @@
-"use client";
+import { AppShell } from "@/components/layout/app-shell";
+import { requirePageSession } from "@/lib/auth/session";
 
-import { LayoutDashboard, BadgeCheck, Flag, ScrollText, UsersRound } from "lucide-react";
-import { AppShell, type NavItem } from "@/components/layout/app-shell";
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const session = await requirePageSession("admin");
 
-const nav: NavItem[] = [
-  { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/verifications", label: "Verifications", icon: BadgeCheck },
-  { href: "/admin/moderation", label: "Reports & Jobs", icon: Flag },
-  { href: "/admin/users", label: "Users & Orgs", icon: UsersRound },
-  { href: "/admin/audit", label: "Audit Logs", icon: ScrollText },
-];
-
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <AppShell
-      workspace="Admin"
+      workspace="admin"
       title="Operations workspace"
       description="Verification review, moderation, reports, and auditable enforcement actions."
-      nav={nav}
+      user={session}
     >
       {children}
     </AppShell>

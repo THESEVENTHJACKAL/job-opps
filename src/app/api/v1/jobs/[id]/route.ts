@@ -14,7 +14,7 @@ export async function GET(_request: Request, { params }: Context) {
     if (!job) throw new ApiError(404, "NOT_FOUND", "Job not found.");
 
     if (job.status !== "ACTIVE") {
-      assertOrgScope(getSession("employer"), job.organizationId, "job:read");
+      assertOrgScope(await getSession("employer"), job.organizationId, "job:read");
     }
     return Response.json({ data: job });
   } catch (error) {
@@ -26,7 +26,7 @@ export async function PATCH(request: Request, { params }: Context) {
   try {
     const { id } = await params;
     const body = await readJsonObject(request);
-    const updated = await jobService.update(getSession("employer"), id, body);
+    const updated = await jobService.update(await getSession("employer"), id, body);
     return Response.json({ data: updated });
   } catch (error) {
     return problemResponse(error);

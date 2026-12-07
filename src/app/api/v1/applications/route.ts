@@ -8,7 +8,7 @@ import type { ApplicationAnswerRecord } from "@/lib/domains/applications/types";
 export async function GET(request: Request) {
   try {
     const workspace = readWorkspace(request);
-    const session = getSession(workspace);
+    const session = await getSession(workspace);
     const data =
       workspace === "employer"
         ? await applicationService.listForOrganization(session)
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const session = getSession("seeker");
+    const session = await getSession("seeker");
     const body = await readJsonObject(request);
     const jobId = typeof body.jobId === "string" ? body.jobId.trim() : "";
     const cvDocumentId = typeof body.cvDocumentId === "string" ? body.cvDocumentId.trim() : "";

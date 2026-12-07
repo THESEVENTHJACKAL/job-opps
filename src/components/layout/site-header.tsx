@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { logoutAction } from "@/lib/auth/actions";
+import { dashboardForRole, type UserRole } from "@/lib/auth/roles";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -10,7 +12,12 @@ const nav = [
   { href: "/help", label: "Help" },
 ];
 
-export function SiteHeader({ compact = false }: { compact?: boolean }) {
+export interface HeaderUser {
+  displayName: string;
+  role: UserRole;
+}
+
+export function SiteHeader({ compact = false, user }: { compact?: boolean; user?: HeaderUser }) {
   return (
     <header className={cn("border-b border-beige bg-cream/90 backdrop-blur", !compact && "py-4")}>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-4 px-4 py-3 lg:px-6">
@@ -32,10 +39,26 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <ButtonLink href="/login" variant="ghost">
-            Log in
-          </ButtonLink>
-          <ButtonLink href="/signup">Sign up</ButtonLink>
+          {user ? (
+            <>
+              <span className="hidden max-w-40 truncate text-sm text-coffee/70 sm:inline">{user.displayName}</span>
+              <ButtonLink href={dashboardForRole(user.role)} variant="ghost">
+                Dashboard
+              </ButtonLink>
+              <form action={logoutAction} className="inline-flex">
+                <Button type="submit" variant="outline" size="sm">
+                  Log out
+                </Button>
+              </form>
+            </>
+          ) : (
+            <>
+              <ButtonLink href="/login" variant="ghost">
+                Log in
+              </ButtonLink>
+              <ButtonLink href="/signup">Sign up</ButtonLink>
+            </>
+          )}
         </div>
       </div>
     </header>

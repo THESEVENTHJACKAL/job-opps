@@ -2,7 +2,7 @@
 
 A runnable Next.js scaffold derived from `AI_Employment_Recruitment_Platform_PRD.md` and `Technical_PRD.md`.
 
-> **Status:** Phase 1 write flows are implemented. Job posting, publishing, applying, status transitions, private notes, deduplication, idempotency, and permission checks run through domain services backed by an in-memory repository. External providers (auth, database, storage, email, live AI) remain stubbed so the project runs locally without credentials.
+> **Status:** Phase 1 write flows are implemented. Job posting, publishing, applying, status transitions, private notes, deduplication, idempotency, and permission checks run through domain services backed by an in-memory repository. Supabase email/password auth now runs through server actions with cookie-backed sessions; the database, storage, and email providers remain stubbed so the project still runs locally.
 
 ## Quick start
 
@@ -14,7 +14,7 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-No environment variables are required for the demo UI and stubbed APIs. `DATABASE_URL` is only needed for `npm run db:migrate` and database-backed work. The migration runner loads `.env.local` automatically.
+No environment variables are required for the demo UI and stubbed APIs. To use real signup/login, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`) in `.env.local`; add `SUPABASE_SERVICE_ROLE_KEY` so signup can write the trusted role into `app_metadata`. `DATABASE_URL` is only needed for `npm run db:migrate` and database-backed work. The migration runner loads `.env.local` automatically.
 
 For live AI, set `GEMINI_API_KEY` in `.env.local`. The gateway then uses `GEMINI_MODEL` (default `gemini-2.5-flash`) through the server-side `GeminiAIProvider`; with no key it falls back to the deterministic stub. The key is never sent to the browser.
 
@@ -89,7 +89,7 @@ Errors use an `application/problem+json` shape from `lib/api/problem.ts`; Zod va
 
 | Area | Stub | Production integration |
 |---|---|---|
-| Auth | `lib/auth/session.ts` dev sessions | Cookie-backed provider session (ADR-0002) |
+| Auth | Supabase email/password sessions in `lib/auth`; dev stub for local demos | Add password reset, email templates, MFA, and OAuth providers |
 | Database | In-memory repositories seeded from `lib/mock/data.ts` | Implement Postgres repository adapters using `lib/db/client.ts`; service/contract layer stays the same |
 | File storage | Upload buttons disabled | Private object storage + signed URLs + scanning |
 | AI | Deterministic `StubAIProvider` when `GEMINI_API_KEY` is blank | `GeminiAIProvider` is already implemented; add real quota accounting and `ai_interactions` persistence |
@@ -107,7 +107,7 @@ app/                 Next.js routes (public, seeker, employer, admin, api)
 components/          UI primitives, layouts, domain components
 lib/
   api/               problem+json, request parsing, pagination
-  auth/              session stub, RBAC
+  auth/              Supabase session resolution, server actions, RBAC
   config.ts          env-backed configuration
   db/                PostgreSQL pool
   design/            palette tokens
@@ -123,7 +123,7 @@ tests/               Vitest unit tests
 
 ## Next integration steps
 
-1. **Auth provider:** replace `getSession()` with the cookie-backed provider flow; remove the dev stub from non-development builds.
+1. **Auth hardening:** add password reset, email template branding, MFA, OAuth providers, and authorization tests for the Supabase session mapper.
 2. **Database adapters:** run the migration, then implement the repository interfaces in `lib/repositories/types.ts` with parameterized, org/user-scoped Postgres queries.
 3. **Storage:** implement signed upload URLs, malware scanning, and confirmed CV extraction before profile fields are written.
 4. **Queue workers:** add jobs for matching, notification delivery, and cleanup with retries and dead-letter handling.

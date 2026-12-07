@@ -5,7 +5,7 @@ import { jobService } from "@/lib/domains/jobs/service";
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const updated = await jobService.pause(getSession("employer"), id);
+    const updated = await jobService.pause(await getSession("employer"), id);
     return Response.json({ data: updated });
   } catch (error) {
     return problemResponse(error);

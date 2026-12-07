@@ -38,7 +38,7 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const session = getSession("employer");
+    const session = await getSession("employer");
     const body = await readJsonObject(request);
     const created = await jobService.create(session, body as unknown as CreateJobInput);
     return Response.json({ data: created }, { status: 201 });

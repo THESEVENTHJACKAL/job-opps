@@ -2,6 +2,8 @@ import { BadgeCheck, FileCheck2, Globe2, IdCard } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { requirePageSession } from "@/lib/auth/session";
+import { getOrganization } from "@/lib/domains/organizations/registry";
 
 const evidence = [
   { icon: FileCheck2, label: "Business registration document", state: "Received" },
@@ -9,20 +11,29 @@ const evidence = [
   { icon: IdCard, label: "Authorized representative ID", state: "Not required for registered company" },
 ];
 
-export default function EmployerOrganizationPage() {
+export default async function EmployerOrganizationPage() {
+  const session = await requirePageSession("employer");
+  const organization = session.organizationId ? getOrganization(session.organizationId) : null;
+  const verified = organization?.verificationStatus === "VERIFIED";
+
   return (
     <div className="space-y-6">
       <Card>
         <CardHeader
           title="Organization profile"
           description="Organization records are separate from individual user profiles."
-          action={<Badge tone="success"><BadgeCheck size={12} aria-hidden="true" /> Verified</Badge>}
+          action={
+            <Badge tone={verified ? "success" : "neutral"}>
+              {verified ? <BadgeCheck size={12} aria-hidden="true" /> : null}
+              {verified ? "Verified" : "Not verified"}
+            </Badge>
+          }
         />
         <dl className="grid gap-4 text-sm md:grid-cols-2">
-          <div><dt className="text-coffee/60">Name</dt><dd className="font-medium">Northline Systems</dd></div>
-          <div><dt className="text-coffee/60">Industry</dt><dd className="font-medium">Software & Technology</dd></div>
-          <div><dt className="text-coffee/60">Location</dt><dd className="font-medium">Lagos, Nigeria</dd></div>
-          <div><dt className="text-coffee/60">Website</dt><dd className="font-medium">northline.example</dd></div>
+          <div><dt className="text-coffee/60">Name</dt><dd className="font-medium">{organization?.name ?? "Your organization"}</dd></div>
+          <div><dt className="text-coffee/60">Industry</dt><dd className="font-medium">Not provided</dd></div>
+          <div><dt className="text-coffee/60">Location</dt><dd className="font-medium">Not provided</dd></div>
+          <div><dt className="text-coffee/60">Website</dt><dd className="font-medium">Not provided</dd></div>
         </dl>
       </Card>
 

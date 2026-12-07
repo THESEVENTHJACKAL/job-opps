@@ -10,7 +10,7 @@ export async function POST(
 ) {
   try {
     const { id } = await params;
-    const session = getSession("seeker");
+    const session = await getSession("seeker");
     if (!can(session.role, "ai:use")) {
       throw new ApiError(403, "FORBIDDEN", "AI access is not enabled for this role.");
     }

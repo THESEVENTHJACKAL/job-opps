@@ -239,6 +239,24 @@ export function resetMemoryStoreForTests() {
   notifications.length = 0;
 }
 
+/**
+ * Gives a newly registered seeker a usable, pre-scanned CV so the demo apply
+ * flow works before real upload/storage is connected. Idempotent per profile.
+ */
+export function ensureCvForProfile(profileId: string): CvRecord {
+  const existing = [...cvs.values()].find((cv) => cv.profileId === profileId);
+  if (existing) return existing;
+
+  const record: CvRecord = {
+    id: crypto.randomUUID(),
+    profileId,
+    fileName: "demo-cv.pdf",
+    scanStatus: "CLEAN",
+  };
+  cvs.set(record.id, record);
+  return record;
+}
+
 export function seedCvForTests(profileId: string, id = crypto.randomUUID()) {
   const record: CvRecord = {
     id,

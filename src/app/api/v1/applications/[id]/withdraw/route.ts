@@ -5,7 +5,7 @@ import { applicationService } from "@/lib/domains/applications/service";
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const updated = await applicationService.withdraw(getSession("seeker"), id);
+    const updated = await applicationService.withdraw(await getSession("seeker"), id);
     return Response.json({ data: updated });
   } catch (error) {
     return problemResponse(error);

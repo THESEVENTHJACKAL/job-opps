@@ -5,16 +5,26 @@ import { StatCard } from "@/components/domain/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { AiSuggestion } from "@/components/domain/ai-suggestion";
+import { requirePageSession } from "@/lib/auth/session";
+import { getOrganization } from "@/lib/domains/organizations/registry";
 import { applicantsMock } from "@/lib/mock/data";
 
-export default function EmployerDashboardPage() {
+export default async function EmployerDashboardPage() {
+  const session = await requirePageSession("employer");
+  const organization = session.organizationId ? getOrganization(session.organizationId) : null;
+  const verified = organization?.verificationStatus === "VERIFIED";
+
   return (
     <div className="space-y-6">
       <Card>
         <CardHeader
-          title="Northline Systems · Verified"
-          description="Verification was approved. Badge status comes from the organization record, not from UI state."
-          action={<Badge tone="success">Verified employer</Badge>}
+          title={`${organization?.name ?? "Your organization"} · ${verified ? "Verified" : "Verification pending"}`}
+          description={
+            verified
+              ? "Verification was approved. Badge status comes from the organization record, not from UI state."
+              : "Submit verification evidence to move published roles through review. Badge status comes from the organization record."
+          }
+          action={<Badge tone={verified ? "success" : "neutral"}>{verified ? "Verified employer" : "Unverified"}</Badge>}
         />
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="/employer/jobs"><FilePlus2 size={16} aria-hidden="true" /> Post a job</ButtonLink>

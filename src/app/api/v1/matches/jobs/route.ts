@@ -9,7 +9,7 @@ import { seekerProfileMock } from "@/lib/mock/data";
 
 export async function GET() {
   try {
-    const session = getSession("seeker");
+    const session = await getSession("seeker");
     if (!can(session.role, "job:read")) {
       throw new ApiError(403, "FORBIDDEN", "Job discovery is not enabled for this role.");
     }

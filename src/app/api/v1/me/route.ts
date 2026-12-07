@@ -1,8 +1,8 @@
 import { getSession, isDevSessionStub } from "@/lib/auth/session";
 
-export function GET() {
+export async function GET() {
   return Response.json({
-    data: getSession("seeker"),
+    data: await getSession("seeker"),
     devSessionStub: isDevSessionStub(),
   });
 }

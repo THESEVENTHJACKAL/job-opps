@@ -4,7 +4,7 @@ import { notificationService } from "@/lib/domains/notifications/service";
 
 export async function GET() {
   try {
-    const session = getSession("seeker");
+    const session = await getSession("seeker");
     const data = await notificationService.listForUser(session.userId);
     return Response.json({ data });
   } catch (error) {

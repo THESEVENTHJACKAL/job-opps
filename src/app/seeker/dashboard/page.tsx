@@ -8,8 +8,11 @@ import { NotificationsPanel } from "@/components/domain/notifications-panel";
 import { EmptyState } from "@/components/ui/empty-state";
 import { mockJobs, seekerProfileMock } from "@/lib/mock/data";
 import { scoreMatch } from "@/lib/domains/matching/scorer";
+import { requirePageSession } from "@/lib/auth/session";
 
-export default function SeekerDashboardPage() {
+export default async function SeekerDashboardPage() {
+  const session = await requirePageSession("seeker");
+  const firstName = session.displayName.split(" ")[0] || "there";
   const recommendations = mockJobs
     .map((job) => ({ job, match: scoreMatch(job, seekerProfileMock) }))
     .sort((a, b) => b.match.score - a.match.score)
@@ -19,7 +22,7 @@ export default function SeekerDashboardPage() {
     <div className="space-y-6">
       <Card>
         <CardHeader
-          title={`Welcome back, ${seekerProfileMock.name.split(" ")[0]}`}
+          title={`Welcome back, ${firstName}`}
           description={`Your profile is ${seekerProfileMock.completeness}% complete. A complete profile helps us explain matches accurately.`}
           action={<Link href="/seeker/profile" className="text-sm font-semibold text-caramel hover:underline">Edit profile →</Link>}
         />

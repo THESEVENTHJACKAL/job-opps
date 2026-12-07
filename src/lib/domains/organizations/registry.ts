@@ -23,3 +23,25 @@ export function getOrganization(id: string): OrganizationSummary {
     verificationStatus: "NOT_SUBMITTED",
   };
 }
+
+/**
+ * Registers an organization discovered from the signed-in employer's Supabase
+ * metadata. The in-memory registry is replaced by the Postgres adapter later;
+ * keeping this idempotent makes signup and session resolution safe to repeat.
+ */
+export function ensureOrganization(input: {
+  id: string;
+  name: string;
+  verificationStatus?: VerificationStatus;
+}): OrganizationSummary {
+  const existing = organizations[input.id];
+  if (existing) return existing;
+
+  const organization: OrganizationSummary = {
+    id: input.id,
+    name: input.name,
+    verificationStatus: input.verificationStatus ?? "NOT_SUBMITTED",
+  };
+  organizations[input.id] = organization;
+  return organization;
+}

@@ -13,7 +13,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (status === "WITHDRAWN") {
       throw new ApiError(403, "FORBIDDEN", "Employers cannot withdraw an application on a seeker's behalf.");
     }
-    const updated = await applicationService.transition(getSession("employer"), id, status);
+    const updated = await applicationService.transition(await getSession("employer"), id, status);
     return Response.json({ data: updated });
   } catch (error) {
     return problemResponse(error);
