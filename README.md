@@ -14,7 +14,7 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-No environment variables are required for the demo UI and stubbed APIs. To use real signup/login, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`) in `.env.local`; add `SUPABASE_SERVICE_ROLE_KEY` so signup can write the trusted role into `app_metadata`. `DATABASE_URL` is only needed for `npm run db:migrate` and database-backed work. The migration runner loads `.env.local` automatically.
+No environment variables are required for the demo UI and stubbed APIs. To use real signup/login, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`) in `.env.local`; add `SUPABASE_SERVICE_ROLE_KEY` so signup can write the trusted role into `app_metadata`. For local development where Supabase's built-in email service is rate-limited, set `AUTH_DEV_AUTO_CONFIRM=true` to create accounts already confirmed (ignored in production builds). `DATABASE_URL` is only needed for `npm run db:migrate` and database-backed work. The migration runner loads `.env.local` automatically.
 
 For live AI, set `GEMINI_API_KEY` in `.env.local`. The gateway then uses `GEMINI_MODEL` (default `gemini-2.5-flash`) through the server-side `GeminiAIProvider`; with no key it falls back to the deterministic stub. The key is never sent to the browser.
 
