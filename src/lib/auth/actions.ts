@@ -1,6 +1,11 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { confirmationEmail } from "../email/confirmation-template";
+import { isEmailConfigured } from "../email/config";
+import { sendEmail } from "../email/resend";
+import { hitRateLimit } from "../rate-limit";
 import { getAdminEmails, sessionFromClaims } from "./claims";
 import { dashboardForRole } from "./roles";
 import { createSupabaseAdminClient } from "./supabase/admin";
@@ -45,7 +50,7 @@ function friendlyAuthError(message: string) {
   if (normalized.includes("email not confirmed")) return "Confirm your email address before logging in. Check your inbox.";
   if (normalized.includes("already registered")) return "An account with this email already exists. Log in instead.";
   if (normalized.includes("email rate limit") || normalized.includes("over_email_send_rate_limit")) {
-    return "Supabase's email service is rate-limited (2 confirmation emails per hour by default). Wait a few minutes, enable AUTH_DEV_AUTO_CONFIRM for local development, or configure SMTP in Supabase.";
+    return "Supabase's built-in email service is rate-limited (2 confirmation emails per hour by default). Configure Resend (EMAIL_PROVIDER_API_KEY and EMAIL_FROM) or custom SMTP in Supabase, then try again.";
   }
   if (normalized.includes("rate limit") || normalized.includes("too many")) {
     return "Too many attempts. Wait a moment and try again.";
@@ -59,6 +64,79 @@ function friendlyAuthError(message: string) {
     return "Enter a valid email address.";
   }
   return "We could not complete that request. Try again.";
+}
+
+type SupabaseAdminClient = NonNullable<ReturnType<typeof createSupabaseAdminClient>>;
+
+/**
+ * Creates an unconfirmed account with the admin API, then sends the
+ * confirmation link through Resend.
+ *
+ * Supabase generates and validates the token; the link points at our own
+ * `/auth/callback` so delivery does not depend on Supabase's mailer or Site URL
+ * settings. A failed send deletes the half-created user so the address can be
+ * retried.
+ */
+async function signUpWithCustomEmail({
+  admin,
+  email,
+  password,
+  name,
+  userMetadata,
+  appMetadata,
+  next,
+}: {
+  admin: SupabaseAdminClient;
+  email: string;
+  password: string;
+  name: string;
+  userMetadata: Record<string, unknown>;
+  appMetadata: Record<string, unknown>;
+  next: string;
+}): Promise<AuthActionState> {
+  const requestHeaders = await headers();
+  const ip =
+    requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || requestHeaders.get("x-real-ip") || "local";
+  if (
+    hitRateLimit(`signup:ip:${ip}`, 10, 10 * 60_000) ||
+    hitRateLimit(`signup:email:${email}`, 3, 10 * 60_000)
+  ) {
+    return { error: "Too many sign-up attempts. Wait a few minutes and try again." };
+  }
+
+  const redirectTo = `${appUrl()}/auth/callback?next=${encodeURIComponent(next)}`;
+  const { data, error } = await admin.auth.admin.generateLink({
+    type: "signup",
+    email,
+    password,
+    options: { data: userMetadata, redirectTo },
+  });
+
+  if (error) return { error: friendlyAuthError(error.message) };
+
+  const tokenHash = data?.properties?.hashed_token;
+  const userId = data?.user?.id;
+  if (!tokenHash || !userId) {
+    return { error: "We could not prepare your confirmation email. Try again in a moment." };
+  }
+
+  await admin.auth.admin.updateUserById(userId, { app_metadata: appMetadata }).catch(() => undefined);
+
+  const confirmUrl = `${appUrl()}/auth/callback?token_hash=${encodeURIComponent(tokenHash)}&type=signup&next=${encodeURIComponent(next)}`;
+  const delivery = await sendEmail({ to: email, ...confirmationEmail({ name, confirmUrl }) });
+
+  if (!delivery.delivered) {
+    await admin.auth.admin.deleteUser(userId).catch(() => undefined);
+    const hint =
+      process.env.NODE_ENV !== "production" && delivery.error === "EMAIL_FROM_NOT_VERIFIED"
+        ? " Resend rejected the sender or API key; check EMAIL_FROM and EMAIL_PROVIDER_API_KEY."
+        : "";
+    return { error: `We could not send the confirmation email. Try again in a moment.${hint}` };
+  }
+
+  return {
+    message: "Check your inbox for the confirmation link, then open it to finish creating your account. It can take a minute to arrive; check spam if you do not see it.",
+  };
 }
 
 export async function signUpAction(_previous: AuthActionState, formData: FormData): Promise<AuthActionState> {
@@ -121,6 +199,10 @@ export async function signUpAction(_previous: AuthActionState, formData: FormDat
     if (signInError) return { error: friendlyAuthError(signInError.message) };
 
     redirect(next);
+  }
+
+  if (admin && isEmailConfigured()) {
+    return signUpWithCustomEmail({ admin, email, password, name, userMetadata, appMetadata, next });
   }
 
   const supabase = await createSupabaseServerClient();

@@ -2,7 +2,7 @@
 
 A runnable Next.js scaffold derived from `AI_Employment_Recruitment_Platform_PRD.md` and `Technical_PRD.md`.
 
-> **Status:** Phase 1 write flows are implemented. Job posting, publishing, applying, status transitions, private notes, deduplication, idempotency, and permission checks run through domain services backed by an in-memory repository. Supabase email/password auth now runs through server actions with cookie-backed sessions; the database, storage, and email providers remain stubbed so the project still runs locally.
+> **Status:** Phase 1 write flows are implemented. Job posting, publishing, applying, status transitions, private notes, deduplication, idempotency, and permission checks run through domain services backed by an in-memory repository. Supabase email/password auth now runs through server actions with cookie-backed sessions, and signup confirmation emails are delivered by Resend when `EMAIL_PROVIDER_API_KEY` is set; the database and storage providers remain stubbed so the project still runs locally.
 
 ## Quick start
 
@@ -14,7 +14,7 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-No environment variables are required for the demo UI and stubbed APIs. To use real signup/login, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`) in `.env.local`; add `SUPABASE_SERVICE_ROLE_KEY` so signup can write the trusted role into `app_metadata`. For local development where Supabase's built-in email service is rate-limited, set `AUTH_DEV_AUTO_CONFIRM=true` to create accounts already confirmed (ignored in production builds). `DATABASE_URL` is only needed for `npm run db:migrate` and database-backed work. The migration runner loads `.env.local` automatically.
+No environment variables are required for the demo UI and stubbed APIs. To use real signup/login, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or `NEXT_PUBLIC_SUPABASE_ANON_KEY`) in `.env.local`; add `SUPABASE_SERVICE_ROLE_KEY` so signup can write the trusted role into `app_metadata`. Real confirmation emails are sent through Resend when `EMAIL_PROVIDER_API_KEY` (or `RESEND_API_KEY`) is set; `EMAIL_FROM` must be a verified sender, and `onboarding@resend.dev` only delivers to the Resend account owner until you verify a domain. Without a Resend key, signup falls back to Supabase's built-in mailer, which is rate-limited; `AUTH_DEV_AUTO_CONFIRM=true` creates accounts already confirmed for local development only (ignored in production builds). `DATABASE_URL` is only needed for `npm run db:migrate` and database-backed work. The migration runner loads `.env.local` automatically.
 
 For live AI, set `GEMINI_API_KEY` in `.env.local`. The gateway then uses `GEMINI_MODEL` (default `gemini-2.5-flash`) through the server-side `GeminiAIProvider`; with no key it falls back to the deterministic stub. The key is never sent to the browser.
 
