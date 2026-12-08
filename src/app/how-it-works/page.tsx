@@ -1,33 +1,62 @@
 import { InfoPage } from "@/components/layout/info-page";
-import { Card } from "@/components/ui/card";
 
 export const metadata = { title: "How It Works" };
+
+const tracks = [
+  {
+    audience: "For job seekers",
+    title: "Build evidence, then choose",
+    steps: [
+      "Create a profile with skills, experience, preferences, and a private CV.",
+      "Review recommended jobs and see why each one was suggested.",
+      "Apply, answer job-related questions, and track your application status.",
+      "Use the assistant to improve wording or prepare for interviews.",
+    ],
+  },
+  {
+    audience: "For employers",
+    title: "State the need, then review",
+    steps: [
+      "Create and verify your organization profile.",
+      "Post a structured job with required and preferred criteria.",
+      "Review applicants, shortlist, and update stages.",
+      "Communicate through secure in-app conversations.",
+    ],
+  },
+];
 
 export default function HowItWorksPage() {
   return (
     <InfoPage
-      eyebrow="Overview"
       title="How it works"
       description="A simple flow for both sides of the marketplace, with AI assistance that never replaces human judgment."
     >
-      <Card>
-        <h2 className="text-lg font-semibold">For job seekers</h2>
-        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-coffee/80">
-          <li>Create a profile with skills, experience, preferences, and a private CV.</li>
-          <li>Review recommended jobs and see why each one was suggested.</li>
-          <li>Apply, answer job-related questions, and track your application status.</li>
-          <li>Use the assistant to improve wording or prepare for interviews.</li>
-        </ol>
-      </Card>
-      <Card>
-        <h2 className="text-lg font-semibold">For employers</h2>
-        <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-coffee/80">
-          <li>Create and verify your organization profile.</li>
-          <li>Post a structured job with required and preferred criteria.</li>
-          <li>Review applicants, shortlist, and update stages.</li>
-          <li>Communicate through secure in-app conversations.</li>
-        </ol>
-      </Card>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {tracks.map((track) => (
+          <section key={track.audience} className="surface p-6">
+            <p className="eyebrow">{track.audience}</p>
+            <h2 className="mt-1 text-xl leading-tight">{track.title}</h2>
+            <ol className="mt-5 space-y-4">
+              {track.steps.map((step, index) => (
+                <li key={step} className="grid grid-cols-[2rem_1fr] gap-3 border-t border-beige pt-4">
+                  <span className="tabular font-display text-lg leading-none text-caramel-ink">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="text-sm leading-relaxed text-coffee/75">{step}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+
+      <div className="border-l-2 border-caramel bg-white px-5 py-4">
+        <p className="font-display text-lg text-coffee">AI assists. People decide.</p>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-coffee/75">
+          Suggestions are drafts for a person to review. No automated system rejects an application, ranks a person
+          out, or sets compensation.
+        </p>
+      </div>
     </InfoPage>
   );
 }

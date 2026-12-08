@@ -73,8 +73,8 @@ export function ApplyPanel({ jobId }: { jobId: string }) {
 
   if (cvs.length === 0) {
     return (
-      <p className="text-sm text-coffee/70">
-        No scanned CV is available. <Link href="/seeker/profile" className="font-semibold text-caramel hover:underline">Add one in your profile</Link> before applying.
+      <p className="text-sm text-coffee/75">
+        No scanned CV is available. <Link href="/seeker/profile" className="font-semibold text-caramel-ink hover:underline">Add one in your profile</Link> before applying.
       </p>
     );
   }
@@ -82,12 +82,12 @@ export function ApplyPanel({ jobId }: { jobId: string }) {
   return (
     <div className="flex flex-wrap items-end gap-3 border-t border-beige pt-4">
       <div className="min-w-56 flex-1">
-        <label htmlFor={`cv-${jobId}`} className="text-xs font-semibold uppercase tracking-wide text-coffee/60">Apply with CV</label>
+        <label htmlFor={`cv-${jobId}`} className="text-xs font-semibold text-coffee/75">Apply with CV</label>
         <select
           id={`cv-${jobId}`}
           value={selectedCv}
           onChange={(event) => setSelectedCv(event.target.value)}
-          className="mt-1 w-full rounded-xl border border-beige bg-white px-3 py-2 text-sm"
+          className="field mt-1"
         >
           {cvs.map((cv) => (
             <option key={cv.id} value={cv.id}>{cv.fileName}</option>
@@ -98,7 +98,7 @@ export function ApplyPanel({ jobId }: { jobId: string }) {
         {state === "saving" ? "Submitting…" : state === "done" ? "Submitted" : "Apply"}
       </Button>
       {message ? (
-        <p className="w-full text-sm font-semibold text-emerald-800">
+        <p role="status" className="w-full text-sm font-semibold text-emerald-800">
           {message} <Link href="/seeker/applications" className="underline">Track it</Link>
         </p>
       ) : null}

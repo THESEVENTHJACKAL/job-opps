@@ -40,15 +40,18 @@ export function NotificationsPanel() {
     <Card>
       <CardHeader title="Notifications" description="Delivery of in-app, email, and WhatsApp messages is wired in the next integration step." />
       {error ? <p role="alert" className="text-sm text-rose-800">{error}</p> : null}
-      {items.length === 0 && !error ? <p className="text-sm text-coffee/70">No notifications yet.</p> : null}
+      {items.length === 0 && !error ? <p className="text-sm text-coffee/75">No notifications yet.</p> : null}
       <ul className="divide-y divide-beige">
         {items.map((item) => (
-          <li key={item.id} className="py-3 text-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold">{item.title}</p>
-              <span className="text-xs text-coffee/60">{formatDate(item.createdAt)}</span>
+          <li key={item.id} className="flex gap-3 py-3 text-sm first:pt-0 last:pb-0">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-caramel" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-semibold text-coffee">{item.title}</p>
+                <span className="text-xs text-coffee/75">{formatDate(item.createdAt)}</span>
+              </div>
+              <p className="mt-1 leading-relaxed text-coffee/75">{item.body}</p>
             </div>
-            <p className="mt-1 text-coffee/70">{item.body}</p>
           </li>
         ))}
       </ul>

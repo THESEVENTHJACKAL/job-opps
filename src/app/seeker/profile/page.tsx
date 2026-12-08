@@ -10,13 +10,13 @@ import { cvRepository } from "@/lib/repositories/memory";
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <label className="text-sm font-semibold" htmlFor={label.replace(/\s+/g, "-").toLowerCase()}>
+      <label className="text-sm font-semibold text-coffee" htmlFor={label.replace(/\s+/g, "-").toLowerCase()}>
         {label}
       </label>
       <input
         id={label.replace(/\s+/g, "-").toLowerCase()}
         defaultValue={value}
-        className="mt-1 w-full rounded-xl border border-beige bg-white px-3 py-2 text-sm"
+        className="field mt-1"
       />
     </div>
   );
@@ -40,12 +40,12 @@ export default async function SeekerProfilePage() {
           <Field label="Location" value={seekerProfileMock.location} />
           <Field label="Desired roles" value={seekerProfileMock.desiredRoles.join(", ")} />
           <div className="md:col-span-2">
-            <label htmlFor="summary" className="text-sm font-semibold">Summary</label>
+            <label htmlFor="summary" className="text-sm font-semibold text-coffee">Summary</label>
             <textarea
               id="summary"
               rows={4}
               defaultValue="Frontend engineer with six years of experience building accessible web applications in React and TypeScript."
-              className="mt-1 w-full rounded-xl border border-beige bg-white px-3 py-2 text-sm"
+              className="field mt-1"
             />
           </div>
         </form>
@@ -78,7 +78,7 @@ export default async function SeekerProfilePage() {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-coffee/70">No CV uploaded. Upload wiring lands with private object storage.</p>
+          <p className="text-sm text-coffee/75">No CV uploaded. Upload wiring lands with private object storage.</p>
         )}
       </Card>
 

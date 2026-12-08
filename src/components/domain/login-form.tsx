@@ -10,7 +10,7 @@ const initialState: AuthActionState = {};
 export function LoginForm({ next = "" }: { next?: string }) {
   const [state, formAction, pending] = useActionState(loginAction, initialState);
 
-  const inputClass = "mt-1 w-full rounded-xl border border-beige bg-white px-3 py-2 text-sm";
+  const inputClass = "field mt-1";
 
   return (
     <form action={formAction} className="grid gap-4" aria-label="Log in">
@@ -49,15 +49,15 @@ export function LoginForm({ next = "" }: { next?: string }) {
         {pending ? "Signing in…" : "Log in"}
       </Button>
 
-      <p className="text-sm text-coffee/70">
+      <p className="text-sm text-coffee/75">
         New here?{" "}
-        <Link href="/signup" className="font-semibold text-caramel hover:underline">
+        <Link href="/signup" className="font-semibold text-caramel-ink hover:underline">
           Create an account
         </Link>
       </p>
 
       {state.message ? (
-        <p role="status" className="rounded-xl border border-beige bg-cream/70 px-3 py-2 text-sm text-coffee/80">
+        <p role="status" className="rounded-lg border border-beige bg-cream/70 px-3 py-2 text-sm text-coffee/80">
           {state.message}
         </p>
       ) : null}

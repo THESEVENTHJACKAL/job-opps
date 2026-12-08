@@ -1,5 +1,4 @@
 import type { LucideIcon } from "lucide-react";
-import { Card } from "@/components/ui/card";
 
 export function StatCard({
   label,
@@ -13,15 +12,15 @@ export function StatCard({
   icon: LucideIcon;
 }) {
   return (
-    <Card className="flex items-start gap-4">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-beige/70 text-coffee" aria-hidden="true">
-        <Icon size={18} />
+    <div className="flex items-start gap-3 bg-white px-4 py-5 sm:px-5">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-beige/60 text-coffee" aria-hidden="true">
+        <Icon size={17} />
       </span>
-      <div>
-        <p className="text-sm text-coffee/70">{label}</p>
-        <p className="mt-1 text-2xl font-bold text-coffee">{value}</p>
-        {hint ? <p className="mt-1 text-xs text-coffee/60">{hint}</p> : null}
+      <div className="min-w-0">
+        <p className="text-xs font-semibold text-coffee/75">{label}</p>
+        <p className="tabular mt-1 font-display text-3xl leading-none text-coffee">{value}</p>
+        {hint ? <p className="mt-1.5 text-xs leading-relaxed text-coffee/75">{hint}</p> : null}
       </div>
-    </Card>
+    </div>
   );
 }

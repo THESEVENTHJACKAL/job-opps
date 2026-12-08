@@ -5,7 +5,7 @@ function List({ title, items, tone }: { title: string; items: string[]; tone: "s
   if (!items.length) return null;
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-wide text-coffee/60">{title}</p>
+      <p className="eyebrow">{title}</p>
       <ul className="mt-2 space-y-1.5">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2 text-sm text-coffee/80">
@@ -22,9 +22,9 @@ function List({ title, items, tone }: { title: string; items: string[]; tone: "s
 
 export function MatchExplanation({ explanation }: { explanation: Explanation }) {
   return (
-    <div className="space-y-4 rounded-2xl border border-beige bg-white p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-semibold text-coffee">{explanation.summary}</p>
+    <div className="surface space-y-5 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-beige pb-4">
+        <p className="font-display text-base font-semibold text-coffee">{explanation.summary}</p>
         <Badge tone="neutral">Data completeness {explanation.dataCompleteness}%</Badge>
       </div>
 
@@ -33,8 +33,8 @@ export function MatchExplanation({ explanation }: { explanation: Explanation }) 
       <List title="Gaps" items={explanation.missing} tone="danger" />
 
       {explanation.constraints.length ? (
-        <div className="rounded-xl bg-beige/50 p-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-coffee/60">Stated requirements to check</p>
+        <div className="rounded-lg bg-cream p-4">
+          <p className="eyebrow">Stated requirements to check</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-coffee/80">
             {explanation.constraints.map((constraint) => (
               <li key={constraint}>{constraint}</li>
@@ -43,7 +43,7 @@ export function MatchExplanation({ explanation }: { explanation: Explanation }) 
         </div>
       ) : null}
 
-      <p className="text-xs text-coffee/60">{explanation.disclaimer}</p>
+      <p className="text-xs leading-relaxed text-coffee/75">{explanation.disclaimer}</p>
     </div>
   );
 }

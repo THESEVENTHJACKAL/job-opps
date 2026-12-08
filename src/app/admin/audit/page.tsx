@@ -16,10 +16,10 @@ export default function AdminAuditPage() {
           <li key={entry.id} className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm">
             <div>
               <p className="font-medium">{entry.action}</p>
-              <p className="text-coffee/60">{entry.target}</p>
+              <p className="text-coffee/75">{entry.target}</p>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-xs text-coffee/60">{new Date(entry.at).toLocaleString("en-NG")}</span>
+              <span className="text-xs text-coffee/75">{new Date(entry.at).toLocaleString("en-NG")}</span>
               <Badge tone="neutral">Recorded</Badge>
             </div>
           </li>

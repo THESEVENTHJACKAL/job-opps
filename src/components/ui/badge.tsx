@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 type Tone = "neutral" | "success" | "warning" | "danger" | "accent";
 
 const tones: Record<Tone, string> = {
-  neutral: "bg-beige/70 text-coffee",
-  success: "bg-emerald-100 text-emerald-800",
+  neutral: "border border-coffee/15 bg-cream text-coffee/75",
+  success: "bg-emerald-100 text-emerald-900",
   warning: "bg-amber-100 text-amber-900",
   danger: "bg-rose-100 text-rose-900",
-  accent: "bg-caramel/15 text-caramel",
+  accent: "bg-beige/70 text-coffee",
 };
 
 export function Badge({

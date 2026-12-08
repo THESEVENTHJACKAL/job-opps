@@ -21,7 +21,7 @@ const columns = [
     title: "Platform",
     links: [
       { href: "/about", label: "About" },
-      { href: "/help", label: "Help / FAQ" },
+      { href: "/help", label: "Help and FAQ" },
       { href: "/contact", label: "Contact" },
     ],
   },
@@ -29,21 +29,23 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-beige bg-beige/40">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-4 lg:px-6">
+    <footer className="mt-16 border-t border-coffee/15 bg-cream">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-bold text-coffee">Talent/Opportunity</p>
-          <p className="mt-2 max-w-xs text-sm text-coffee/70">
-            Connecting talent with opportunity through clear profiles, explainable matching, and trusted employers.
+          <Link href="/" className="font-display text-lg tracking-tight text-coffee">
+            Talent<span className="text-caramel">/</span>Opportunity
+          </Link>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-coffee/75">
+            Connecting talent with opportunity through clear profiles, explainable matching, and verified employers.
           </p>
         </div>
         {columns.map((column) => (
           <div key={column.title}>
-            <h2 className="text-sm font-semibold text-coffee">{column.title}</h2>
-            <ul className="mt-3 space-y-2 text-sm text-coffee/70">
+            <h2 className="text-xs font-semibold text-coffee/75">{column.title}</h2>
+            <ul className="mt-3 space-y-2 text-sm text-coffee/75">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-caramel">
+                  <Link href={link.href} className="transition-colors hover:text-coffee">
                     {link.label}
                   </Link>
                 </li>
@@ -52,8 +54,11 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="border-t border-beige/70 px-4 py-5 text-center text-xs text-coffee/60">
-        © {new Date().getFullYear()} Talent Opportunity Platform · Placeholder brand · Terms, Privacy, and Community Guidelines to be published before launch.
+      <div className="border-t border-coffee/10">
+        <div className="container-page flex flex-wrap items-center justify-between gap-2 py-4 text-xs text-coffee/75">
+          <p>© {new Date().getFullYear()} Talent Opportunity Platform</p>
+          <p>Placeholder brand. Terms, privacy, and community guidelines publish before launch.</p>
+        </div>
       </div>
     </footer>
   );

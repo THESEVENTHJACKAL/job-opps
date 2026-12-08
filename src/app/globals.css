@@ -4,11 +4,13 @@
   --color-espresso: #321c16;
   --color-coffee: #513025;
   --color-caramel: #b87945;
+  --color-caramel-ink: #9a5c2f;
   --color-gold: #d6a64f;
   --color-cream: #f8f1e7;
   --color-beige: #e8d8c5;
   --color-ink: #2b211d;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), "Arial Black", "Segoe UI", sans-serif;
 }
 
 @layer base {
@@ -17,22 +19,68 @@
   }
 
   body {
-    @apply bg-cream text-ink antialiased;
+    @apply bg-cream font-sans text-ink antialiased;
   }
 
   h1,
   h2,
   h3 {
-    @apply text-coffee;
+    @apply font-display text-coffee;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-caramel) 30%, transparent);
+    color: var(--color-espresso);
   }
 
   :focus-visible {
     @apply outline-none ring-2 ring-caramel ring-offset-2 ring-offset-cream;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer utilities {
   .surface {
-    @apply rounded-2xl border border-beige bg-white shadow-sm;
+    @apply rounded-xl border border-beige bg-white;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-coffee/20 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-coffee/70;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.16em] text-caramel-ink;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }

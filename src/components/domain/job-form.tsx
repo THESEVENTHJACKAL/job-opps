@@ -76,8 +76,8 @@ export function JobForm() {
     }
   }
 
-  const inputClass = "mt-1 w-full rounded-xl border border-beige bg-white px-3 py-2 text-sm";
-  const labelClass = "text-sm font-semibold";
+  const inputClass = "field mt-1";
+  const labelClass = "text-sm font-semibold text-coffee";
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4 md:grid-cols-2">
@@ -146,7 +146,7 @@ export function JobForm() {
 
       <div className="md:col-span-2">
         <label className="flex items-center gap-2 text-sm">
-          <input name="salaryDisclosed" type="checkbox" className="h-4 w-4 accent-[#b87945]" />
+          <input name="salaryDisclosed" type="checkbox" className="h-4 w-4 accent-caramel" />
           Disclose salary range to candidates
         </label>
       </div>
@@ -170,7 +170,7 @@ export function JobForm() {
         <Button type="submit" disabled={state === "saving"}>
           {state === "saving" ? "Creating…" : "Create and publish"}
         </Button>
-        {message ? <p className="text-sm font-semibold text-emerald-800">{message}</p> : null}
+        {message ? <p role="status" className="text-sm font-semibold text-emerald-800">{message}</p> : null}
         {error ? <p role="alert" className="text-sm text-rose-800">{error}</p> : null}
       </div>
     </form>

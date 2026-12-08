@@ -47,13 +47,13 @@ export function ApplicationListPanel({ workspace }: { workspace: "seeker" | "emp
     <div className="space-y-3">
       {error ? <p role="alert" className="text-sm text-rose-800">{error}</p> : null}
       {loading ? (
-        <p className="text-sm text-coffee/70">Loading applications…</p>
+        <p role="status" className="text-sm text-coffee/75">Loading applications…</p>
       ) : applications.length === 0 ? (
-        <p className="text-sm text-coffee/70">No applications to show yet.</p>
+        <p className="text-sm text-coffee/75">No applications to show yet.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-beige text-xs uppercase tracking-wide text-coffee/60">
+            <thead className="border-b border-beige text-xs font-semibold text-coffee/75">
               <tr>
                 <th className="py-3 pr-4">Role</th>
                 <th className="py-3 pr-4">Submitted</th>
@@ -66,9 +66,9 @@ export function ApplicationListPanel({ workspace }: { workspace: "seeker" | "emp
               {applications.map((application) => (
                 <tr key={application.id}>
                   <td className="py-3 pr-4 font-medium">{application.jobTitle}</td>
-                  <td className="py-3 pr-4 text-coffee/70">{formatDate(application.submittedAt)}</td>
+                  <td className="py-3 pr-4 text-coffee/75">{formatDate(application.submittedAt)}</td>
                   <td className="py-3 pr-4"><StatusPill status={application.status} /></td>
-                  <td className="py-3 pr-4 text-xs text-coffee/60">{application.source.toLowerCase()}</td>
+                  <td className="py-3 pr-4 text-xs text-coffee/75">{application.source.toLowerCase()}</td>
                   <td className="py-3">
                     <ApplicationActions
                       workspace={workspace}

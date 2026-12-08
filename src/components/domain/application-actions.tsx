@@ -138,10 +138,10 @@ export function ApplicationActions({
       </div>
 
       {showNotes ? (
-        <div className="rounded-xl border border-beige bg-cream/60 p-3 text-xs">
+        <div className="rounded-lg border border-beige bg-cream/60 p-3 text-xs">
           <p className="font-semibold">Private employer notes · not visible to candidates</p>
           {notes.length ? (
-            <ul className="mt-2 space-y-1 text-coffee/70">
+            <ul className="mt-2 space-y-1 text-coffee/75">
               {notes.map((note) => (
                 <li key={note.id} className="border-b border-beige py-1 last:border-0">
                   {note.body}
@@ -149,14 +149,15 @@ export function ApplicationActions({
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-coffee/60">No notes yet.</p>
+            <p className="mt-2 text-coffee/75">No notes yet.</p>
           )}
           <form onSubmit={addNote} className="mt-3 flex gap-2">
             <input
               value={noteBody}
               onChange={(event) => setNoteBody(event.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-beige bg-white px-2 py-1.5 text-sm"
+              className="field min-w-0 flex-1 py-1.5"
               placeholder="Add an internal note"
+              aria-label="Add an internal note"
             />
             <Button type="submit" size="sm" disabled={busy || !noteBody.trim()}>Save</Button>
           </form>

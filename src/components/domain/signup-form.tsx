@@ -30,7 +30,7 @@ export function SignupForm({ initialRole = "seeker", next = "" }: { initialRole?
   const [role, setRole] = useState<SignupRole>(initialRole);
   const [state, formAction, pending] = useActionState(signUpAction, initialState);
 
-  const inputClass = "mt-1 w-full rounded-xl border border-beige bg-white px-3 py-2 text-sm";
+  const inputClass = "field mt-1";
 
   return (
     <form action={formAction} className="grid gap-6" aria-label="Create an account">
@@ -46,7 +46,7 @@ export function SignupForm({ initialRole = "seeker", next = "" }: { initialRole?
               <label
                 key={option.value}
                 className={cn(
-                  "flex cursor-pointer gap-3 rounded-2xl border p-4 transition-colors",
+                  "flex cursor-pointer gap-3 rounded-xl border p-4 transition-colors",
                   selected ? "border-caramel bg-caramel/10" : "border-beige bg-white hover:border-caramel/50",
                 )}
               >
@@ -61,7 +61,7 @@ export function SignupForm({ initialRole = "seeker", next = "" }: { initialRole?
                 <span
                   className={cn(
                     "grid h-10 w-10 shrink-0 place-items-center rounded-xl",
-                    selected ? "bg-caramel text-white" : "bg-beige/70 text-caramel",
+                    selected ? "bg-coffee text-cream" : "bg-beige/70 text-coffee",
                   )}
                   aria-hidden="true"
                 >
@@ -69,7 +69,7 @@ export function SignupForm({ initialRole = "seeker", next = "" }: { initialRole?
                 </span>
                 <span>
                   <span className="block font-semibold">{option.title}</span>
-                  <span className="mt-1 block text-xs leading-relaxed text-coffee/70">{option.description}</span>
+                  <span className="mt-1 block text-xs leading-relaxed text-coffee/75">{option.description}</span>
                 </span>
               </label>
             );
@@ -120,7 +120,7 @@ export function SignupForm({ initialRole = "seeker", next = "" }: { initialRole?
             className={inputClass}
             placeholder="Northline Systems"
           />
-          <p className="mt-1 text-xs text-coffee/60">
+          <p className="mt-1 text-xs text-coffee/75">
             You will be the organization owner. Verification is required before roles go live.
           </p>
         </div>
@@ -160,7 +160,7 @@ export function SignupForm({ initialRole = "seeker", next = "" }: { initialRole?
       </div>
 
       <label className="flex items-start gap-2 text-sm text-coffee/75">
-        <input type="checkbox" name="terms" required className="mt-0.5 h-4 w-4 accent-[#b87945]" />
+        <input type="checkbox" name="terms" required className="mt-0.5 h-4 w-4 accent-caramel" />
         <span>I agree to the platform terms and privacy policy.</span>
       </label>
 
@@ -168,16 +168,16 @@ export function SignupForm({ initialRole = "seeker", next = "" }: { initialRole?
         <Button type="submit" disabled={pending}>
           {pending ? "Creating your account…" : "Create account"}
         </Button>
-        <p className="text-sm text-coffee/70">
+        <p className="text-sm text-coffee/75">
           Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-caramel hover:underline">
+          <Link href="/login" className="font-semibold text-caramel-ink hover:underline">
             Log in
           </Link>
         </p>
       </div>
 
       {state.message ? (
-        <p role="status" className="rounded-xl border border-beige bg-cream/70 px-3 py-2 text-sm text-coffee/80">
+        <p role="status" className="rounded-lg border border-beige bg-cream/70 px-3 py-2 text-sm text-coffee/80">
           {state.message}
         </p>
       ) : null}

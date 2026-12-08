@@ -68,8 +68,9 @@ export function EmployerJobsPanel() {
           description="Creates a draft, then publishes it. Verified organizations go live immediately; others enter review."
         />
         <details className="group">
-          <summary className="cursor-pointer list-none rounded-xl bg-beige/50 px-4 py-3 text-sm font-semibold text-coffee">
-            Open job form <span className="float-right text-caramel">+</span>
+          <summary className="flex cursor-pointer list-none items-center justify-between rounded-lg border border-coffee/15 bg-cream px-4 py-3 text-sm font-semibold text-coffee [&::-webkit-details-marker]:hidden">
+            <span>Open job form</span>
+            <span className="text-caramel transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
           <div className="pt-5">
             <JobForm />
@@ -85,13 +86,13 @@ export function EmployerJobsPanel() {
         />
         {error ? <p role="alert" className="mb-4 text-sm text-rose-800">{error}</p> : null}
         {loading ? (
-          <p className="text-sm text-coffee/70">Loading jobs…</p>
+          <p className="text-sm text-coffee/75">Loading jobs…</p>
         ) : jobs.length === 0 ? (
-          <p className="text-sm text-coffee/70">No jobs yet. Use the form above to create your first draft.</p>
+          <p className="text-sm text-coffee/75">No jobs yet. Use the form above to create your first draft.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-beige text-xs uppercase tracking-wide text-coffee/60">
+              <thead className="border-b border-beige text-xs uppercase tracking-wide text-coffee/75">
                 <tr>
                   <th className="py-3 pr-4">Role</th>
                   <th className="py-3 pr-4">Status</th>
@@ -104,12 +105,12 @@ export function EmployerJobsPanel() {
                   <tr key={job.id}>
                     <td className="py-4 pr-4">
                       <p className="font-medium">{job.title}</p>
-                      <p className="text-xs text-coffee/60">{job.location} · {job.workArrangement.replace("_", " ")}</p>
+                      <p className="text-xs text-coffee/75">{job.location} · {job.workArrangement.replace("_", " ")}</p>
                     </td>
                     <td className="py-4 pr-4"><Badge tone={tones[job.status]}>{job.status.replace("_", " ")}</Badge></td>
-                    <td className="py-4 pr-4 text-coffee/70">{job.requiredSkills.join(", ")}</td>
+                    <td className="py-4 pr-4 text-coffee/75">{job.requiredSkills.join(", ")}</td>
                     <td className="py-4">
-                      <p className="text-xs text-coffee/60">{job.closingAt ? formatDate(job.closingAt) : "No deadline"}</p>
+                      <p className="text-xs text-coffee/75">{job.closingAt ? formatDate(job.closingAt) : "No deadline"}</p>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {(job.status === "DRAFT" || job.status === "PENDING_REVIEW" || job.status === "PAUSED") ? (
                           <Button type="button" size="sm" disabled={busyId === job.id} onClick={() => void act(job, "publish")}>Publish</Button>

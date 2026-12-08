@@ -4,18 +4,18 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "outline" | "ghost";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-caramel text-white hover:bg-coffee",
-  secondary: "bg-coffee text-cream hover:bg-espresso",
-  outline: "border border-coffee/30 text-coffee hover:border-caramel hover:text-caramel",
-  ghost: "text-coffee hover:bg-beige/60",
+  primary: "bg-coffee text-cream hover:bg-espresso",
+  secondary: "bg-beige text-coffee hover:bg-beige/70",
+  outline: "border border-coffee/25 text-coffee hover:border-coffee hover:bg-coffee/5",
+  ghost: "text-coffee hover:bg-beige/50",
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
 const sizes = {
   sm: "px-3 py-1.5 text-xs",
-  md: "px-4 py-2 text-sm",
+  md: "px-4 py-2.5 text-sm",
 } as const;
 
 export function Button({

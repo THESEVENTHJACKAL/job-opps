@@ -10,7 +10,7 @@ export default function AdminModerationPage() {
         <CardHeader title="User reports" description="Reports enter an SLA queue. Resolution requires a reason code and writes an audit entry." />
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-beige text-xs uppercase tracking-wide text-coffee/60">
+            <thead className="border-b border-beige text-xs uppercase tracking-wide text-coffee/75">
               <tr>
                 <th className="py-3 pr-4">Target</th>
                 <th className="py-3 pr-4">Reason</th>
@@ -23,7 +23,7 @@ export default function AdminModerationPage() {
                 <tr key={report.id}>
                   <td className="py-4 pr-4 font-medium">{report.target}</td>
                   <td className="py-4 pr-4"><Badge tone="warning">{report.reason}</Badge></td>
-                  <td className="py-4 pr-4 text-coffee/70">{new Date(report.receivedAt).toLocaleDateString("en-NG")}</td>
+                  <td className="py-4 pr-4 text-coffee/75">{new Date(report.receivedAt).toLocaleDateString("en-NG")}</td>
                   <td className="py-4"><Button type="button" size="sm" variant="outline" disabled>Review</Button></td>
                 </tr>
               ))}
